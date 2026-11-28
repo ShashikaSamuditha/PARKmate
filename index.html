@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PARKmate - Smart Parking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>PARKmate</h1>
+    <p>A simple multi-mall parking helper</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Save My Parking Location</h2>
+      <p>Select where you parked your vehicle. This is a demo version.</p>
+
+      <label for="mall">Mall</label>
+      <select id="mall">
+        <option value="Havelock City Mall (Demo)">Havelock City Mall (Demo)</option>
+        <option value="Sample Mall (Demo)">Sample Mall (Demo)</option>
+      </select>
+
+      <label for="floor">Floor</label>
+      <select id="floor">
+        <option value="B1">B1</option>
+        <option value="B2">B2</option>
+        <option value="L1">L1</option>
+        <option value="L2">L2</option>
+      </select>
+
+      <label for="zone">Zone</label>
+      <select id="zone">
+        <option value="A">A</option>
+        <option value="B">B</option>
+        <option value="C">C</option>
+      </select>
+
+      <label for="bay">Bay number</label>
+      <select id="bay">
+        <option value="001">001</option>
+        <option value="002">002</option>
+        <option value="003">003</option>
+        <option value="004">004</option>
+        <option value="005">005</option>
+      </select>
+
+      <button id="saveButton">Save Location</button>
+      <p id="message" aria-live="polite"></p>
+    </section>
+
+
+    <section class="panel">
+      <h2>My Saved Parking</h2>
+      <p id="savedLocation">No location saved yet.</p>
+      <button id="showButton" class="secondary">Show Saved Location</button>
+      <button id="clearButton" class="clear">Clear Saved Location</button>
+    </section>
+
+
+    <section class="panel note">
+      <h2>Demo Notice</h2>
+      <p>This prototype uses sample parking locations. It does not show live parking availability, real mall maps, or navigation.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Team SMT | SparkX '26</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
