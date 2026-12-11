@@ -1,0 +1,384 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin: Mall Site Config — PARKmate</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-burgundy': '#6E142E',
+        'on-brand-burgundy': '#FFFFFF',
+        'success': '#156D3F',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4DF',
+        'on-success-container': '#0B4627',
+        'warning': '#8C5000',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE0B8',
+        'on-warning-container': '#593100',
+        'light-primary': '#4E001A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#6E142E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#2B181E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F9D7DF',
+        'light-on-secondary-container': '#2B181E',
+        'light-tertiary': '#006A6A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D3F4EF',
+        'light-on-tertiary-container': '#003838',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F8',
+        'light-on-background': '#1F1A1C',
+        'light-surface': '#FFF8F8',
+        'light-surface-dim': '#E2D7DA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCF1F3',
+        'light-surface-container': '#F6EBEE',
+        'light-surface-container-high': '#F0E5E8',
+        'light-surface-container-highest': '#EBE0E2',
+        'light-on-surface': '#1F1A1C',
+        'light-surface-variant': '#F8DCDE',
+        'light-on-surface-variant': '#554244',
+        'light-outline': '#7D6669',
+        'light-outline-variant': '#DBC0C3',
+        'light-inverse-surface': '#352F31',
+        'light-inverse-on-surface': '#F9EEF1',
+        'light-inverse-primary': '#4E001A',
+        'dark-primary': '#FFB2BD',
+        'dark-on-primary': '#630A26',
+        'dark-primary-container': '#6E142E',
+        'dark-on-primary-container': '#FFD9DE',
+        'dark-secondary': '#DFBEC6',
+        'dark-on-secondary': '#402A31',
+        'dark-secondary-container': '#584047',
+        'dark-on-secondary-container': '#F9EEF1',
+        'dark-tertiary': '#99D4B0',
+        'dark-on-tertiary': '#003822',
+        'dark-tertiary-container': '#004228',
+        'dark-on-tertiary-container': '#B4F0CB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#171214',
+        'dark-on-background': '#EBE0E2',
+        'dark-surface': '#171214',
+        'dark-surface-dim': '#171214',
+        'dark-surface-bright': '#3E383A',
+        'dark-surface-container-lowest': '#110D0F',
+        'dark-surface-container-low': '#1F1A1C',
+        'dark-surface-container': '#231E20',
+        'dark-surface-container-high': '#2E282B',
+        'dark-surface-container-highest': '#393335',
+        'dark-on-surface': '#EBE0E2',
+        'dark-surface-variant': '#554244',
+        'dark-on-surface-variant': '#DBC0C3',
+        'dark-outline': '#A38B8D',
+        'dark-outline-variant': '#554244',
+        'dark-inverse-surface': '#EBE0E2',
+        'dark-inverse-on-surface': '#352F31',
+        'dark-inverse-primary': '#A03B52',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Saira"', 'sans-serif'],
+        'headline': ['"Saira"', 'sans-serif'],
+        'title': ['"Saira"', 'sans-serif'],
+        'body': ['"Duru Sans"', 'sans-serif'],
+        'label': ['"Duru Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Duru+Sans&amp;family=Saira:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Desktop Admin Top Bar -->
+    <header class="bg-light-secondary text-light-on-secondary border-b border-light-outline px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-10 h-10 rounded bg-brand-burgundy border border-light-on-surface flex items-center justify-center">
+          <span class="font-headline text-headline-md text-on-brand-burgundy" data-design-text-token="headline-md">P</span>
+        </div>
+        <div>
+          <span class="font-headline text-title-md text-light-on-secondary block" data-design-text-token="title-md">PARKmate Admin Console</span>
+          <span class="font-label text-label-sm text-light-secondary-container block" data-design-text-token="label-sm">Platform Administrator · Multi-Mall Configuration</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified_user</span>
+          <span data-design-text-token="label-sm">Site Isolation Active</span>
+        </span>
+        <a href="../admin-login/AdminLogin.html" class="min-h-[44px] px-gutter-lg rounded bg-light-inverse-surface text-light-on-secondary border border-light-outline font-label text-label-lg inline-flex items-center gap-gutter-xs hover:opacity-90">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg">Sign Out</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main 12-Column Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-xl py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left Column: Mall Site Directory (4 cols) -->
+      <aside class="lg:col-span-4 flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Mall Sites</h1>
+          <button type="button" onclick="showAddMallToast()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-[44px] px-gutter-md rounded bg-brand-burgundy text-on-brand-burgundy border border-light-on-surface font-label text-label-lg inline-flex items-center gap-gutter-xs hover:bg-light-inverse-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Onboard Mall</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" id="site-card-hcm" onclick="selectAdminSite(&#39;hcm&#39;)" class="w-full text-left rounded bg-brand-burgundy border border-light-on-surface p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-md text-on-brand-burgundy" data-design-text-token="title-md">Havelock City Mall</span>
+              <span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary text-light-on-secondary" data-design-text-token="mono-sm">HCM-01</span>
+            </div>
+            <span class="font-body text-body-md text-on-brand-burgundy" data-design-text-token="body-md">Pilot Site · 3 Floors · 640 Bays</span>
+          </button>
+
+          <button type="button" id="site-card-ccc" onclick="selectAdminSite(&#39;ccc&#39;)" class="w-full text-left rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs hover:border-light-secondary">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Colombo City Centre</span>
+              <span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container text-light-on-surface" data-design-text-token="mono-sm">CCC-02</span>
+            </div>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Demo Profile · 4 Floors · 480 Bays</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Right Column: Tabbed Site Configuration (8 cols) -->
+      <section class="lg:col-span-8 flex flex-col gap-gutter-lg">
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-lg">
+
+          <div role="tablist" aria-label="Site configuration sections" class="inline-flex p-gutter-xs rounded bg-light-surface-container border border-light-outline-variant gap-gutter-xs self-start">
+            <button role="tab" type="button" onclick="selectAdminTab(0)" aria-selected="true" class="admin-tab min-h-[40px] px-gutter-lg py-gutter-xs rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-lg">
+              <span data-design-text-token="label-lg">Site Profile &amp; Rules</span>
+            </button>
+            <button role="tab" type="button" onclick="selectAdminTab(1)" aria-selected="false" class="admin-tab min-h-[40px] px-gutter-lg py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-high">
+              <span data-design-text-token="label-lg">Floors &amp; Bay Labels</span>
+            </button>
+            <button role="tab" type="button" onclick="selectAdminTab(2)" aria-selected="false" class="admin-tab min-h-[40px] px-gutter-lg py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-high">
+              <span data-design-text-token="label-lg">Availability Source</span>
+            </button>
+          </div>
+
+          <!-- Panel 1: Site Profile & Rules -->
+          <div id="admin-panel-0" role="tabpanel" class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+              <div>
+                <h2 id="config-site-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Havelock City Mall (HCM-01)</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Per-mall identity, operating hours, and special bay rules</p>
+              </div>
+              <span id="save-feedback" class="font-label text-label-sm text-success" hidden data-design-text-token="label-sm">Configuration saved</span>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Mall display name</span>
+                <input id="input-mall-name" type="text" value="Havelock City Mall" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline font-body text-body-md focus:outline-none focus:border-light-secondary focus:ring-2 focus:ring-brand-burgundy">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Site ID</span>
+                <input id="input-site-id" type="text" value="HCM-01" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline font-mono text-mono-md focus:outline-none focus:border-light-secondary focus:ring-2 focus:ring-brand-burgundy">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Bay ID pattern</span>
+                <input id="input-bay-pattern" type="text" value="B2-ZA-024" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline font-mono text-mono-md focus:outline-none focus:border-light-secondary focus:ring-2 focus:ring-brand-burgundy">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Operating hours</span>
+                <input type="text" value="08:00 AM – 11:30 PM" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline font-body text-body-md focus:outline-none focus:border-light-secondary focus:ring-2 focus:ring-brand-burgundy">
+              </label>
+            </div>
+
+            <footer class="flex items-center justify-end gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+              <button type="button" onclick="saveSiteConfig()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-[44px] px-gutter-xl rounded bg-brand-burgundy text-on-brand-burgundy border border-light-on-surface font-label text-label-lg hover:bg-light-inverse-primary" data-design-text-token="label-lg">
+                Save Site Profile
+              </button>
+            </footer>
+          </div>
+
+          <!-- Panel 2: Floors & Bay Labels -->
+          <div id="admin-panel-1" role="tabpanel" hidden class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Configured Floors &amp; Map Assets</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Each floor links its approved SVG sketch and zone bay ranges</p>
+              </div>
+            </header>
+
+            <div class="grid grid-cols-1 gap-gutter-sm">
+              <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between">
+                <div>
+                  <span class="font-title text-title-md text-light-on-surface block" data-design-text-token="title-md">Basement 1 (B1)</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Zones A, B · Bays B1-ZA-001 to B1-ZB-180 · hcm_b1_map.svg</span>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+              </div>
+              <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between">
+                <div>
+                  <span class="font-title text-title-md text-light-on-surface block" data-design-text-token="title-md">Basement 2 (B2)</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Zones A, B, EV · Bays B2-ZA-001 to B2-ZB-240 · hcm_b2_map.svg</span>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+              </div>
+              <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between">
+                <div>
+                  <span class="font-title text-title-md text-light-on-surface block" data-design-text-token="title-md">Basement 3 (B3)</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Zones A, B · Bays B3-ZA-001 to B3-ZB-220 · hcm_b3_map.svg</span>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Availability Source -->
+          <div id="admin-panel-2" role="tabpanel" hidden class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="border-b border-light-outline-variant pb-gutter-md">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Availability Data Connector</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Select how availability counts are sourced and labelled for drivers</p>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+              <div class="rounded bg-brand-burgundy border border-light-on-surface p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-on-brand-burgundy" data-design-text-token="title-md">Demo Data Feed</span>
+                <span class="font-body text-body-md text-on-brand-burgundy" data-design-text-token="body-md">Displays simulated counts with timestamp badge.</span>
+              </div>
+              <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Manual Operator</span>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Updated by Mall Parking Assistants on floor shifts.</span>
+              </div>
+              <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Authorised API</span>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Connects mall sensor endpoint when permitted.</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    const siteData = {
+      hcm: { title: 'Havelock City Mall (HCM-01)', name: 'Havelock City Mall', id: 'HCM-01', pattern: 'B2-ZA-024' },
+      ccc: { title: 'Colombo City Centre (CCC-02)', name: 'Colombo City Centre', id: 'CCC-02', pattern: 'L1-A-018' }
+    };
+
+    function selectAdminSite(key) {
+      const s = siteData[key];
+      document.getElementById('config-site-title').textContent = s.title;
+      document.getElementById('input-mall-name').value = s.name;
+      document.getElementById('input-site-id').value = s.id;
+      document.getElementById('input-bay-pattern').value = s.pattern;
+
+      const hcmCard = document.getElementById('site-card-hcm');
+      const cccCard = document.getElementById('site-card-ccc');
+      if (key === 'hcm') {
+        hcmCard.className = 'w-full text-left rounded bg-brand-burgundy border border-light-on-surface p-gutter-md flex flex-col gap-gutter-xs';
+        cccCard.className = 'w-full text-left rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs hover:border-light-secondary';
+      } else {
+        cccCard.className = 'w-full text-left rounded bg-brand-burgundy border border-light-on-surface p-gutter-md flex flex-col gap-gutter-xs';
+        hcmCard.className = 'w-full text-left rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs hover:border-light-secondary';
+      }
+    }
+
+    function selectAdminTab(idx) {
+      const tabs = document.querySelectorAll('.admin-tab');
+      tabs.forEach((t, i) => {
+        const active = i === idx;
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+        t.className = active
+          ? 'admin-tab min-h-[40px] px-gutter-lg py-gutter-xs rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-lg'
+          : 'admin-tab min-h-[40px] px-gutter-lg py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-high';
+        document.getElementById('admin-panel-' + i).hidden = !active;
+      });
+    }
+
+    function saveSiteConfig() {
+      const fb = document.getElementById('save-feedback');
+      fb.hidden = false;
+      setTimeout(() => { fb.hidden = true; }, 2500);
+    }
+
+    function showAddMallToast() {
+      document.getElementById('config-site-title').textContent = 'New Mall Site Profile (Draft)';
+      document.getElementById('input-mall-name').value = '';
+      document.getElementById('input-site-id').value = 'NEW-03';
+      document.getElementById('input-bay-pattern').value = 'L1-ZA-001';
+      selectAdminTab(0);
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mall Assistant: Edit Floor Map — PARKmate</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-burgundy': '#6E142E',
+        'on-brand-burgundy': '#FFFFFF',
+        'success': '#156D3F',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4DF',
+        'on-success-container': '#0B4627',
+        'warning': '#8C5000',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE0B8',
+        'on-warning-container': '#593100',
+        'light-primary': '#4E001A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#6E142E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#2B181E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F9D7DF',
+        'light-on-secondary-container': '#2B181E',
+        'light-tertiary': '#006A6A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D3F4EF',
+        'light-on-tertiary-container': '#003838',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F8',
+        'light-on-background': '#1F1A1C',
+        'light-surface': '#FFF8F8',
+        'light-surface-dim': '#E2D7DA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCF1F3',
+        'light-surface-container': '#F6EBEE',
+        'light-surface-container-high': '#F0E5E8',
+        'light-surface-container-highest': '#EBE0E2',
+        'light-on-surface': '#1F1A1C',
+        'light-surface-variant': '#F8DCDE',
+        'light-on-surface-variant': '#554244',
+        'light-outline': '#7D6669',
+        'light-outline-variant': '#DBC0C3',
+        'light-inverse-surface': '#352F31',
+        'light-inverse-on-surface': '#F9EEF1',
+        'light-inverse-primary': '#4E001A',
+        'dark-primary': '#FFB2BD',
+        'dark-on-primary': '#630A26',
+        'dark-primary-container': '#6E142E',
+        'dark-on-primary-container': '#FFD9DE',
+        'dark-secondary': '#DFBEC6',
+        'dark-on-secondary': '#402A31',
+        'dark-secondary-container': '#584047',
+        'dark-on-secondary-container': '#F9EEF1',
+        'dark-tertiary': '#99D4B0',
+        'dark-on-tertiary': '#003822',
+        'dark-tertiary-container': '#004228',
+        'dark-on-tertiary-container': '#B4F0CB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#171214',
+        'dark-on-background': '#EBE0E2',
+        'dark-surface': '#171214',
+        'dark-surface-dim': '#171214',
+        'dark-surface-bright': '#3E383A',
+        'dark-surface-container-lowest': '#110D0F',
+        'dark-surface-container-low': '#1F1A1C',
+        'dark-surface-container': '#231E20',
+        'dark-surface-container-high': '#2E282B',
+        'dark-surface-container-highest': '#393335',
+        'dark-on-surface': '#EBE0E2',
+        'dark-surface-variant': '#554244',
+        'dark-on-surface-variant': '#DBC0C3',
+        'dark-outline': '#A38B8D',
+        'dark-outline-variant': '#554244',
+        'dark-inverse-surface': '#EBE0E2',
+        'dark-inverse-on-surface': '#352F31',
+        'dark-inverse-primary': '#A03B52',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Saira"', 'sans-serif'],
+        'headline': ['"Saira"', 'sans-serif'],
+        'title': ['"Saira"', 'sans-serif'],
+        'body': ['"Duru Sans"', 'sans-serif'],
+        'label': ['"Duru Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Duru+Sans&amp;family=Saira:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-secondary text-light-on-secondary px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a href="../assistant-floor-assist/AssistantFloorAssist.html" aria-label="Back to Floor Assist" class="inline-flex items-center justify-center w-11 h-11 rounded bg-light-inverse-surface text-light-on-secondary border border-light-outline hover:opacity-90">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex-1">
+        <span class="font-headline text-title-md text-light-on-secondary block" data-design-text-token="title-md">Edit Floor Map</span>
+        <span class="font-label text-label-sm text-light-secondary-container block" data-design-text-token="label-sm">Havelock City Mall · HCM-01</span>
+      </div>
+      <span id="edit-saved-badge" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-brand-burgundy text-on-brand-burgundy" data-design-text-token="label-sm">Draft</span>
+    </header>
+
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Floor Selector -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Select floor to edit">
+        <div class="flex items-center justify-between">
+          <h1 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Configure Bays &amp; Sketch</h1>
+        </div>
+        <div role="tablist" aria-label="Floor levels" class="inline-flex p-gutter-xs rounded bg-light-surface-container border border-light-outline-variant gap-gutter-xs">
+          <button role="tab" type="button" onclick="switchEditFloor(&#39;B1&#39;)" aria-selected="false" class="edit-floor-tab flex-1 min-h-[40px] px-gutter-md py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant font-label text-label-lg">
+            <span data-design-text-token="label-lg">B1</span>
+          </button>
+          <button role="tab" type="button" onclick="switchEditFloor(&#39;B2&#39;)" aria-selected="true" class="edit-floor-tab flex-1 min-h-[40px] px-gutter-md py-gutter-xs rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-lg">
+            <span data-design-text-token="label-lg">B2</span>
+          </button>
+          <button role="tab" type="button" onclick="switchEditFloor(&#39;B3&#39;)" aria-selected="false" class="edit-floor-tab flex-1 min-h-[40px] px-gutter-md py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant font-label text-label-lg">
+            <span data-design-text-token="label-lg">B3</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Interactive Bay Type Editor -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+          <div>
+            <h2 id="edit-floor-title" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Basement 2 · Zone A</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Tap a bay tile to cycle: Standard → EV → Accessible → Closed</p>
+          </div>
+        </header>
+
+        <div id="editor-bay-grid" class="grid grid-cols-4 gap-gutter-sm">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Sketch: hcm_b2_map.svg</span>
+          <button type="button" onclick="replaceSketch()" class="min-h-[40px] px-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container" data-design-text-token="label-sm">
+            Replace Sketch
+          </button>
+        </div>
+      </article>
+
+      <!-- Selected Bay Label Editor -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Zone landmark note</span>
+          <input type="text" value="South Lift Lobby · Pillars A1–A6" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline font-body text-body-md focus:outline-none focus:border-light-secondary focus:ring-2 focus:ring-brand-burgundy">
+        </label>
+
+        <footer class="grid grid-cols-2 gap-gutter-sm">
+          <a href="../assistant-floor-assist/AssistantFloorAssist.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="min-h-[44px] px-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg flex items-center justify-center hover:bg-light-surface-container" data-design-text-token="label-lg">
+            Cancel
+          </a>
+          <button type="button" onclick="saveFloorEdits()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-[44px] px-gutter-md rounded bg-brand-burgundy text-on-brand-burgundy border border-light-on-surface font-label text-label-lg flex items-center justify-center hover:bg-light-inverse-primary" data-design-text-token="label-lg">
+            Save Map
+          </button>
+        </footer>
+      </article>
+
+    </main>
+
+  </div>
+
+  <script>
+    const editBays = [
+      { id: '021', kind: 'Standard' },
+      { id: '022', kind: 'Standard' },
+      { id: '023', kind: 'EV' },
+      { id: '024', kind: 'Standard' },
+      { id: '025', kind: 'Accessible' },
+      { id: '026', kind: 'Closed' },
+      { id: '027', kind: 'Standard' },
+      { id: '028', kind: 'EV' }
+    ];
+    const kindOrder = ['Standard', 'EV', 'Accessible', 'Closed'];
+
+    function cycleBayKind(id) {
+      const bay = editBays.find(b => b.id === id);
+      if (bay) {
+        const nextIdx = (kindOrder.indexOf(bay.kind) + 1) % kindOrder.length;
+        bay.kind = kindOrder[nextIdx];
+        renderEditBays();
+      }
+    }
+
+    function renderEditBays() {
+      const grid = document.getElementById('editor-bay-grid');
+      grid.innerHTML = editBays.map(b => {
+        let cls = 'min-h-[52px] rounded-sm border flex flex-col items-center justify-center gap-gutter-xs font-mono text-mono-sm ';
+        if (b.kind === 'Standard') cls += 'bg-success-container border-success text-on-success-container';
+        else if (b.kind === 'EV') cls += 'bg-light-tertiary-container border-light-tertiary text-light-on-tertiary-container';
+        else if (b.kind === 'Accessible') cls += 'bg-brand-burgundy border-light-on-surface text-on-brand-burgundy';
+        else cls += 'bg-light-error-container border-light-error text-light-on-error-container';
+        return `<button type="button" onclick="cycleBayKind('${b.id}')" class="${cls}">
+          <span data-design-text-token="mono-sm">${b.id}</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">${b.kind}</span>
+        </button>`;
+      }).join('');
+    }
+
+    function switchEditFloor(fl) {
+      document.getElementById('edit-floor-title').textContent = 'Basement ' + fl.slice(1) + ' · Zone A';
+      document.querySelectorAll('.edit-floor-tab').forEach(btn => {
+        const active = btn.textContent.trim() === fl;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.className = active
+          ? 'edit-floor-tab flex-1 min-h-[40px] px-gutter-md py-gutter-xs rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-lg'
+          : 'edit-floor-tab flex-1 min-h-[40px] px-gutter-md py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant font-label text-label-lg';
+      });
+    }
+
+    function replaceSketch() {
+      document.getElementById('edit-saved-badge').textContent = 'Sketch Updated';
+    }
+
+    function saveFloorEdits() {
+      document.getElementById('edit-saved-badge').textContent = 'Published';
+    }
+
+    renderEditBays();
+  </script>
+
+
+</body></html>

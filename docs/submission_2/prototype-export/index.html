@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PARKmate — Clickable Prototype</title>
+<style>
+:root{--wine:#6e142e;--ink:#1f1a1c;--muted:#62565a;--bg:#fff8f8;--line:#dbc0c3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,sans-serif}
+header{background:var(--wine);color:white;padding:42px 22px}main{max-width:1000px;margin:30px auto;padding:0 20px}
+h1{font-size:clamp(2rem,5vw,3.2rem);margin:0}header p{max-width:700px;margin:10px 0 0}
+h2{font-size:1.35rem;margin:30px 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{margin:0 0 8px}.card p{color:var(--muted);margin:0 0 16px}
+a.btn{display:inline-block;background:var(--wine);color:white;padding:11px 16px;border-radius:7px;text-decoration:none;font-weight:700}
+a.btn:focus-visible{outline:3px solid #1463b8;outline-offset:3px}
+.note{background:#f9e9ed;border-left:4px solid var(--wine);padding:14px 18px;border-radius:6px;margin:22px 0}
+footer{color:var(--muted);font-size:.9rem;padding:30px 0}
+</style></head><body>
+<header><main style="margin:0 auto"><p style="font-weight:bold;letter-spacing:.12em">SMART MALL PARKING MANAGEMENT</p><h1>PARKmate</h1><p>Clickable UI/UX prototype · Choose a user journey below to explore the screens and interactions.</p></main></header>
+<main>
+<div class="note"><strong>Prototype demo:</strong> This is a front-end demonstration. Use sample details on login screens; no real account or payment is required.</div>
+<h2>Driver journey</h2><div class="grid">
+<section class="card"><h3>Driver sign in</h3><p>Start the visitor journey and continue to mall selection.</p><a class="btn" href="driver-login/DriverLogin.html">Open driver prototype</a></section>
+<section class="card"><h3>Mall &amp; floor map</h3><p>Explore malls, floor levels and available parking bays.</p><a class="btn" href="driver-mall-map/DriverMallMap.html">Open floor map</a></section>
+<section class="card"><h3>Parked vehicle</h3><p>View saved parking location and return to the map.</p><a class="btn" href="driver-parked-vehicle/DriverParkedVehicle.html">Open parked vehicle</a></section>
+</div>
+<h2>Mall assistant journey</h2><div class="grid">
+<section class="card"><h3>Assistant sign in</h3><p>Start the floor assistant workflow.</p><a class="btn" href="assistant-login/AssistantLogin.html">Open assistant login</a></section>
+<section class="card"><h3>Register floor map</h3><p>Set up floors and parking bay information.</p><a class="btn" href="assistant-register-floor-map/AssistantRegisterFloorMap.html">Open floor registration</a></section>
+<section class="card"><h3>Floor assist</h3><p>View and manage floor-level parking status.</p><a class="btn" href="assistant-floor-assist/AssistantFloorAssist.html">Open floor assist</a></section>
+<section class="card"><h3>Edit floor map</h3><p>Update the floor map and save changes.</p><a class="btn" href="assistant-edit-floor-map/AssistantEditFloorMap.html">Open map editor</a></section>
+</div>
+<h2>Administrator journey</h2><div class="grid">
+<section class="card"><h3>Admin sign in</h3><p>Enter the site administration flow.</p><a class="btn" href="admin-login/AdminLogin.html">Open admin login</a></section>
+<section class="card"><h3>Mall site configuration</h3><p>Review and configure mall site details.</p><a class="btn" href="admin-site-config/AdminSiteConfig.html">Open site console</a></section>
+</div>
+<h2>Desktop screens</h2><div class="grid">
+<section class="card"><h3>Driver desktop</h3><p>Desktop version of the driver journey.</p><a class="btn" href="driver-login-desktop/DriverLoginDesktop.html">Open desktop driver</a></section>
+<section class="card"><h3>Assistant desktop</h3><p>Desktop version of the assistant journey.</p><a class="btn" href="assistant-login-desktop/AssistantLoginDesktop.html">Open desktop assistant</a></section>
+</div>
+<footer>PARKmate · SparkX ’26 Submission 2 prototype export</footer>
+</main></body></html>

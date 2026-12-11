@@ -1,0 +1,401 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Driver: Mall &amp; Floor Map — PARKmate</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-burgundy': '#6E142E',
+        'on-brand-burgundy': '#FFFFFF',
+        'success': '#156D3F',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4DF',
+        'on-success-container': '#0B4627',
+        'warning': '#8C5000',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE0B8',
+        'on-warning-container': '#593100',
+        'light-primary': '#4E001A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#6E142E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#2B181E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F9D7DF',
+        'light-on-secondary-container': '#2B181E',
+        'light-tertiary': '#006A6A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D3F4EF',
+        'light-on-tertiary-container': '#003838',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F8',
+        'light-on-background': '#1F1A1C',
+        'light-surface': '#FFF8F8',
+        'light-surface-dim': '#E2D7DA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCF1F3',
+        'light-surface-container': '#F6EBEE',
+        'light-surface-container-high': '#F0E5E8',
+        'light-surface-container-highest': '#EBE0E2',
+        'light-on-surface': '#1F1A1C',
+        'light-surface-variant': '#F8DCDE',
+        'light-on-surface-variant': '#554244',
+        'light-outline': '#7D6669',
+        'light-outline-variant': '#DBC0C3',
+        'light-inverse-surface': '#352F31',
+        'light-inverse-on-surface': '#F9EEF1',
+        'light-inverse-primary': '#4E001A',
+        'dark-primary': '#FFB2BD',
+        'dark-on-primary': '#630A26',
+        'dark-primary-container': '#6E142E',
+        'dark-on-primary-container': '#FFD9DE',
+        'dark-secondary': '#DFBEC6',
+        'dark-on-secondary': '#402A31',
+        'dark-secondary-container': '#584047',
+        'dark-on-secondary-container': '#F9EEF1',
+        'dark-tertiary': '#99D4B0',
+        'dark-on-tertiary': '#003822',
+        'dark-tertiary-container': '#004228',
+        'dark-on-tertiary-container': '#B4F0CB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#171214',
+        'dark-on-background': '#EBE0E2',
+        'dark-surface': '#171214',
+        'dark-surface-dim': '#171214',
+        'dark-surface-bright': '#3E383A',
+        'dark-surface-container-lowest': '#110D0F',
+        'dark-surface-container-low': '#1F1A1C',
+        'dark-surface-container': '#231E20',
+        'dark-surface-container-high': '#2E282B',
+        'dark-surface-container-highest': '#393335',
+        'dark-on-surface': '#EBE0E2',
+        'dark-surface-variant': '#554244',
+        'dark-on-surface-variant': '#DBC0C3',
+        'dark-outline': '#A38B8D',
+        'dark-outline-variant': '#554244',
+        'dark-inverse-surface': '#EBE0E2',
+        'dark-inverse-on-surface': '#352F31',
+        'dark-inverse-primary': '#A03B52',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Saira"', 'sans-serif'],
+        'headline': ['"Saira"', 'sans-serif'],
+        'title': ['"Saira"', 'sans-serif'],
+        'body': ['"Duru Sans"', 'sans-serif'],
+        'label': ['"Duru Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Duru+Sans&amp;family=Saira:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Driver Top Shell -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded bg-brand-burgundy border border-light-on-surface flex items-center justify-center shrink-0">
+          <span class="font-headline text-title-md text-on-brand-burgundy" data-design-text-token="title-md">P</span>
+        </div>
+        <div>
+          <span class="font-headline text-title-md text-light-on-surface block" data-design-text-token="title-md">PARKmate</span>
+          <span id="header-mall-subtitle" class="font-label text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">Havelock City Mall · Pilot</span>
+        </div>
+      </div>
+      <a href="../driver-login/DriverLogin.html" aria-label="Driver account" class="inline-flex items-center justify-center w-11 h-11 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_circle</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Mall Selector -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Select participating mall">
+        <div class="flex items-center justify-between">
+          <h1 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Select Mall &amp; Floor</h1>
+          <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+            <span id="availability-timestamp" data-design-text-token="label-sm">Demo · 2m ago</span>
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" id="btn-mall-hcm" onclick="selectMall(&#39;hcm&#39;)" class="min-h-[44px] p-gutter-md rounded bg-brand-burgundy border border-light-on-surface text-left flex flex-col gap-gutter-xs transition-colors duration-state-change">
+            <span class="font-title text-title-md text-on-brand-burgundy block" data-design-text-token="title-md">Havelock City</span>
+            <span class="font-mono text-mono-sm text-on-brand-burgundy block" data-design-text-token="mono-sm">Pilot · 142 free</span>
+          </button>
+
+          <button type="button" id="btn-mall-ccc" onclick="selectMall(&#39;ccc&#39;)" class="min-h-[44px] p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant text-left flex flex-col gap-gutter-xs transition-colors duration-state-change hover:bg-light-surface-container-low">
+            <span class="font-title text-title-md text-light-on-surface block" data-design-text-token="title-md">City Centre</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant block" data-design-text-token="mono-sm">Demo · 86 free</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Floor Tabs -->
+      <section aria-label="Parking floor levels">
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-md">
+          <div id="floor-tablist" role="tablist" aria-label="Floor levels" class="inline-flex p-gutter-xs rounded bg-light-surface-container border border-light-outline-variant gap-gutter-xs">
+            <button role="tab" type="button" onclick="selectFloor(0)" aria-selected="true" class="floor-tab flex-1 min-h-[40px] px-gutter-md py-gutter-xs rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-lg">
+              <span data-design-text-token="label-lg">B1 (38)</span>
+            </button>
+            <button role="tab" type="button" onclick="selectFloor(1)" aria-selected="false" class="floor-tab flex-1 min-h-[40px] px-gutter-md py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant font-label text-label-lg">
+              <span data-design-text-token="label-lg">B2 (64)</span>
+            </button>
+            <button role="tab" type="button" onclick="selectFloor(2)" aria-selected="false" class="floor-tab flex-1 min-h-[40px] px-gutter-md py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant font-label text-label-lg">
+              <span data-design-text-token="label-lg">B3 (40)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Floor Bay Map -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+          <div>
+            <h2 id="zone-heading" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Zone A · South Lift Entry</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Tap any bay to mark your parked vehicle</p>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">elevator</span>
+        </header>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-3 h-3 rounded-sm bg-success-container border border-success inline-block"></span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Available</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-3 h-3 rounded-sm bg-light-surface-container-high border border-light-outline-variant inline-block"></span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Occupied</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-3 h-3 rounded-sm bg-light-tertiary-container border border-light-tertiary inline-block"></span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EV / Accessible</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-3 h-3 rounded-sm bg-brand-burgundy border border-light-on-surface inline-block"></span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Selected</span>
+          </div>
+        </div>
+
+        <!-- Bay Grid -->
+        <div id="bay-grid" class="grid grid-cols-4 gap-gutter-sm">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Driving Aisle Indicator -->
+        <div class="rounded-sm bg-light-surface-container py-gutter-xs px-gutter-md flex items-center justify-between border border-dashed border-light-outline-variant">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Entry Ramp →</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">AISLE 01</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">→ Exit</span>
+        </div>
+      </article>
+
+      <!-- Selected Bay Action Bar -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded bg-light-surface-container-lowest border border-light-on-surface p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <span class="font-label text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">Selected Bay</span>
+            <span id="selected-bay-code" class="font-mono text-mono-md text-light-on-surface block" data-design-text-token="mono-md">B1-ZA-012</span>
+          </div>
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+            <span id="selected-bay-status" data-design-text-token="label-sm">Ready to Save</span>
+          </span>
+        </div>
+        <a href="../driver-parked-vehicle/DriverParkedVehicle.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-xl py-gutter-md rounded bg-brand-burgundy text-on-brand-burgundy border border-light-on-surface font-label text-label-lg hover:bg-light-inverse-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark_add</span>
+          <span data-design-text-token="label-lg">Save Parked Bay</span>
+        </a>
+      </article>
+
+    </main>
+
+    <!-- Shared Driver Bottom Navigation -->
+    <nav aria-label="Driver navigation" class="fixed bottom-0 left-0 right-0 z-20 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-page-margin py-gutter-sm grid grid-cols-2 gap-gutter-sm">
+      <a href="../driver-mall-map/DriverMallMap.html" aria-current="page" class="min-h-[44px] rounded bg-light-secondary text-light-on-secondary flex items-center justify-center gap-gutter-xs font-label text-label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">map</span>
+        <span data-design-text-token="label-lg">Floor Map</span>
+      </a>
+      <a href="../driver-parked-vehicle/DriverParkedVehicle.html" class="min-h-[44px] rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant flex items-center justify-center gap-gutter-xs font-label text-label-lg hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions_car</span>
+        <span data-design-text-token="label-lg">My Vehicle</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    const malls = {
+      hcm: {
+        subtitle: 'Havelock City Mall · Pilot',
+        timestamp: 'Demo · 2m ago',
+        floors: ['B1 (38)', 'B2 (64)', 'B3 (40)'],
+        prefix: ['B1-ZA', 'B2-ZA', 'B3-ZB'],
+        zoneNames: ['Zone A · South Lift Entry', 'Zone A · Supermarket Access', 'Zone B · Cinema Escalator']
+      },
+      ccc: {
+        subtitle: 'Colombo City Centre · Demo',
+        timestamp: 'Demo · 4m ago',
+        floors: ['L1 (24)', 'L2 (36)', 'L3 (26)'],
+        prefix: ['L1-A', 'L2-A', 'L3-B'],
+        zoneNames: ['Zone A · Atrium Lobby', 'Zone A · Food Court Lift', 'Zone B · East Ramp']
+      }
+    };
+    let currentMall = 'hcm';
+    let currentFloor = 0;
+    let selectedBay = '012';
+
+    const bayStates = [
+      { id: '009', state: 'occupied' },
+      { id: '010', state: 'available' },
+      { id: '011', state: 'ev' },
+      { id: '012', state: 'available' },
+      { id: '013', state: 'occupied' },
+      { id: '014', state: 'occupied' },
+      { id: '015', state: 'available' },
+      { id: '016', state: 'available' },
+      { id: '017', state: 'ev' },
+      { id: '018', state: 'occupied' },
+      { id: '019', state: 'available' },
+      { id: '020', state: 'occupied' }
+    ];
+
+    function selectMall(key) {
+      currentMall = key;
+      const m = malls[key];
+      document.getElementById('header-mall-subtitle').textContent = m.subtitle;
+      document.getElementById('availability-timestamp').textContent = m.timestamp;
+
+      const btnHcm = document.getElementById('btn-mall-hcm');
+      const btnCcc = document.getElementById('btn-mall-ccc');
+      if (key === 'hcm') {
+        btnHcm.className = 'min-h-[44px] p-gutter-md rounded bg-brand-burgundy border border-light-on-surface text-left flex flex-col gap-gutter-xs transition-colors duration-state-change';
+        btnCcc.className = 'min-h-[44px] p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant text-left flex flex-col gap-gutter-xs transition-colors duration-state-change hover:bg-light-surface-container-low';
+      } else {
+        btnCcc.className = 'min-h-[44px] p-gutter-md rounded bg-brand-burgundy border border-light-on-surface text-left flex flex-col gap-gutter-xs transition-colors duration-state-change';
+        btnHcm.className = 'min-h-[44px] p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant text-left flex flex-col gap-gutter-xs transition-colors duration-state-change hover:bg-light-surface-container-low';
+      }
+
+      const tabs = document.querySelectorAll('.floor-tab');
+      tabs.forEach((t, idx) => {
+        t.querySelector('span').textContent = m.floors[idx];
+      });
+      renderBays();
+    }
+
+    function selectFloor(idx) {
+      currentFloor = idx;
+      const tabs = document.querySelectorAll('.floor-tab');
+      tabs.forEach((t, i) => {
+        const active = i === idx;
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+        t.className = active
+          ? 'floor-tab flex-1 min-h-[40px] px-gutter-md py-gutter-xs rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-lg'
+          : 'floor-tab flex-1 min-h-[40px] px-gutter-md py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant font-label text-label-lg';
+      });
+      document.getElementById('zone-heading').textContent = malls[currentMall].zoneNames[idx];
+      renderBays();
+    }
+
+    function pickBay(bayId) {
+      selectedBay = bayId;
+      renderBays();
+    }
+
+    function renderBays() {
+      const grid = document.getElementById('bay-grid');
+      const prefix = malls[currentMall].prefix[currentFloor];
+      document.getElementById('selected-bay-code').textContent = prefix + '-' + selectedBay;
+
+      grid.innerHTML = bayStates.map(b => {
+        const isSelected = b.id === selectedBay;
+        let cls = 'min-h-[52px] rounded-sm border flex flex-col items-center justify-center gap-gutter-xs font-mono text-mono-sm transition-colors duration-state-change ';
+        let label = b.state === 'ev' ? 'EV' : (b.state === 'occupied' ? 'Full' : 'Open');
+        if (isSelected) {
+          cls += 'bg-brand-burgundy border-light-on-surface text-on-brand-burgundy ring-2 ring-light-on-surface';
+          label = 'Picked';
+        } else if (b.state === 'available') {
+          cls += 'bg-success-container border-success text-on-success-container hover:opacity-90';
+        } else if (b.state === 'ev') {
+          cls += 'bg-light-tertiary-container border-light-tertiary text-light-on-tertiary-container hover:opacity-90';
+        } else {
+          cls += 'bg-light-surface-container-high border-light-outline-variant text-light-on-surface-variant';
+        }
+        return `<button type="button" onclick="pickBay('${b.id}')" class="${cls}">
+          <span data-design-text-token="mono-sm">${b.id}</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">${label}</span>
+        </button>`;
+      }).join('');
+    }
+
+    renderBays();
+  </script>
+
+
+</body></html>

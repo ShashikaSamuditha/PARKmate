@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Driver: Parked Vehicle — PARKmate</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-burgundy': '#6E142E',
+        'on-brand-burgundy': '#FFFFFF',
+        'success': '#156D3F',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4DF',
+        'on-success-container': '#0B4627',
+        'warning': '#8C5000',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE0B8',
+        'on-warning-container': '#593100',
+        'light-primary': '#4E001A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#6E142E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#2B181E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F9D7DF',
+        'light-on-secondary-container': '#2B181E',
+        'light-tertiary': '#006A6A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D3F4EF',
+        'light-on-tertiary-container': '#003838',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F8',
+        'light-on-background': '#1F1A1C',
+        'light-surface': '#FFF8F8',
+        'light-surface-dim': '#E2D7DA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCF1F3',
+        'light-surface-container': '#F6EBEE',
+        'light-surface-container-high': '#F0E5E8',
+        'light-surface-container-highest': '#EBE0E2',
+        'light-on-surface': '#1F1A1C',
+        'light-surface-variant': '#F8DCDE',
+        'light-on-surface-variant': '#554244',
+        'light-outline': '#7D6669',
+        'light-outline-variant': '#DBC0C3',
+        'light-inverse-surface': '#352F31',
+        'light-inverse-on-surface': '#F9EEF1',
+        'light-inverse-primary': '#4E001A',
+        'dark-primary': '#FFB2BD',
+        'dark-on-primary': '#630A26',
+        'dark-primary-container': '#6E142E',
+        'dark-on-primary-container': '#FFD9DE',
+        'dark-secondary': '#DFBEC6',
+        'dark-on-secondary': '#402A31',
+        'dark-secondary-container': '#584047',
+        'dark-on-secondary-container': '#F9EEF1',
+        'dark-tertiary': '#99D4B0',
+        'dark-on-tertiary': '#003822',
+        'dark-tertiary-container': '#004228',
+        'dark-on-tertiary-container': '#B4F0CB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#171214',
+        'dark-on-background': '#EBE0E2',
+        'dark-surface': '#171214',
+        'dark-surface-dim': '#171214',
+        'dark-surface-bright': '#3E383A',
+        'dark-surface-container-lowest': '#110D0F',
+        'dark-surface-container-low': '#1F1A1C',
+        'dark-surface-container': '#231E20',
+        'dark-surface-container-high': '#2E282B',
+        'dark-surface-container-highest': '#393335',
+        'dark-on-surface': '#EBE0E2',
+        'dark-surface-variant': '#554244',
+        'dark-on-surface-variant': '#DBC0C3',
+        'dark-outline': '#A38B8D',
+        'dark-outline-variant': '#554244',
+        'dark-inverse-surface': '#EBE0E2',
+        'dark-inverse-on-surface': '#352F31',
+        'dark-inverse-primary': '#A03B52',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Saira"', 'sans-serif'],
+        'headline': ['"Saira"', 'sans-serif'],
+        'title': ['"Saira"', 'sans-serif'],
+        'body': ['"Duru Sans"', 'sans-serif'],
+        'label': ['"Duru Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Duru+Sans&amp;family=Saira:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Driver Top Shell -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded bg-brand-burgundy border border-light-on-surface flex items-center justify-center shrink-0">
+          <span class="font-headline text-title-md text-on-brand-burgundy" data-design-text-token="title-md">P</span>
+        </div>
+        <div>
+          <span class="font-headline text-title-md text-light-on-surface block" data-design-text-token="title-md">PARKmate</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">Havelock City Mall · Pilot</span>
+        </div>
+      </div>
+      <a href="../driver-login/DriverLogin.html" aria-label="Driver account" class="inline-flex items-center justify-center w-11 h-11 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_circle</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <div class="flex items-center justify-between">
+        <h1 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Saved Vehicle</h1>
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+          <span id="saved-status-text" data-design-text-token="label-sm">Location Saved</span>
+        </span>
+      </div>
+
+      <!-- Primary Saved Bay Card -->
+      <article id="saved-bay-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded bg-brand-burgundy border border-light-on-surface p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <span class="font-label text-label-sm text-on-brand-burgundy block" data-design-text-token="label-sm">Havelock City Mall</span>
+            <h2 class="font-headline text-display-lg-mobile text-on-brand-burgundy font-mono" data-design-text-token="display-lg-mobile">B2-ZA-024</h2>
+          </div>
+          <span class="material-symbols-outlined text-[28px] text-on-brand-burgundy" aria-hidden="true">directions_car</span>
+        </header>
+
+        <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-light-on-surface/20">
+          <div>
+            <span class="font-label text-label-sm text-on-brand-burgundy block" data-design-text-token="label-sm">Floor</span>
+            <span class="font-title text-title-md text-on-brand-burgundy" data-design-text-token="title-md">Basement 2</span>
+          </div>
+          <div>
+            <span class="font-label text-label-sm text-on-brand-burgundy block" data-design-text-token="label-sm">Zone</span>
+            <span class="font-title text-title-md text-on-brand-burgundy" data-design-text-token="title-md">Zone A</span>
+          </div>
+          <div>
+            <span class="font-label text-label-sm text-on-brand-burgundy block" data-design-text-token="label-sm">Saved</span>
+            <span class="font-mono text-mono-md text-on-brand-burgundy tabular-nums" data-design-text-token="mono-md">14:15</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Floor Sketch Highlight -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between">
+          <div>
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Floor Sketch · Basement 2</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">45m walk from South Lift Lobby</p>
+          </div>
+          <span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container border border-light-outline-variant" data-design-text-token="mono-sm">SOUTH LIFT</span>
+        </header>
+
+        <!-- Minimalist Architectural Floor Sketch -->
+        <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">elevator</span>
+              You are here
+            </span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Walk straight 2 rows →</span>
+          </div>
+          <div class="grid grid-cols-4 gap-gutter-xs pt-gutter-sm">
+            <div class="h-10 rounded-sm bg-light-surface-container border border-light-outline-variant flex items-center justify-center font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">021</div>
+            <div class="h-10 rounded-sm bg-light-surface-container border border-light-outline-variant flex items-center justify-center font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">022</div>
+            <div class="h-10 rounded-sm bg-light-surface-container border border-light-outline-variant flex items-center justify-center font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">023</div>
+            <div class="h-10 rounded-sm bg-brand-burgundy border-2 border-light-on-surface flex items-center justify-center font-mono text-mono-sm text-on-brand-burgundy" data-design-text-token="mono-sm">024</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Personal Reminder Note -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Landmark or vehicle note</span>
+          <input type="text" value="Near yellow pillar A4, opposite EV charger" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline font-body text-body-md focus:outline-none focus:border-light-secondary focus:ring-2 focus:ring-brand-burgundy">
+        </label>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <a href="../driver-mall-map/DriverMallMap.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="min-h-[44px] px-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg flex items-center justify-center hover:bg-light-surface-container" data-design-text-token="label-lg">
+            Change Bay
+          </a>
+          <button type="button" onclick="clearSavedBay()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="min-h-[44px] px-gutter-md rounded bg-light-secondary text-light-on-secondary font-label text-label-lg flex items-center justify-center hover:bg-light-inverse-surface" data-design-text-token="label-lg">
+            Clear Saved
+          </button>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- Shared Driver Bottom Navigation -->
+    <nav aria-label="Driver navigation" class="fixed bottom-0 left-0 right-0 z-20 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-page-margin py-gutter-sm grid grid-cols-2 gap-gutter-sm">
+      <a href="../driver-mall-map/DriverMallMap.html" class="min-h-[44px] rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant flex items-center justify-center gap-gutter-xs font-label text-label-lg hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">map</span>
+        <span data-design-text-token="label-lg">Floor Map</span>
+      </a>
+      <a href="../driver-parked-vehicle/DriverParkedVehicle.html" aria-current="page" class="min-h-[44px] rounded bg-light-secondary text-light-on-secondary flex items-center justify-center gap-gutter-xs font-label text-label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions_car</span>
+        <span data-design-text-token="label-lg">My Vehicle</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    function clearSavedBay() {
+      document.getElementById('saved-status-text').textContent = 'No Bay Saved';
+      const card = document.getElementById('saved-bay-card');
+      card.className = 'rounded bg-light-surface-container border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm';
+      card.innerHTML = '<p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Saved location cleared. Pick a bay on the Floor Map when you park again.</p>';
+    }
+  </script>
+
+
+</body></html>
